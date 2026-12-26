@@ -16,14 +16,14 @@ import net.minecraft.client.gui.Gui;
 //? if < 26.2
 @Mixin(Gui.class)
 abstract class HudMixin {
-    @ModifyExpressionValue(
-        method = "extractEffects",
-        at = @At(
-            value = "INVOKE",
-            target = "Lnet/minecraft/world/effect/MobEffectInstance;showIcon()Z"
-        )
+  @ModifyExpressionValue(
+    method = "extractEffects",
+    at = @At(
+      value = "INVOKE",
+      target = "Lnet/minecraft/world/effect/MobEffectInstance;showIcon()Z"
     )
-    private boolean hbhap$hideAmbientEffectIcons(boolean original, @Local(name="instance") MobEffectInstance instance) {
-        return original && !instance.isAmbient();
-    }
+  )
+  private boolean hbhap$hideAmbientEffectIcons(boolean original, @Local(name = "instance") MobEffectInstance instance) {
+    return original && !instance.isAmbient();
+  }
 }

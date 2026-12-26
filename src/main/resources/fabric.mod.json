@@ -4,27 +4,28 @@
   "version": "${version}",
   "name": "${name}",
   "description": "${description}",
-  "icon": "assets/${id}/icon.png",
   "authors": ["${authors}"],
+  "license": "${license}",
   "contact": {
     "homepage": "${homepage}",
     "sources": "${sources}",
     "issues": "${issues}"
   },
-  "license": "${license}",
-  "environment": "client",
-  "mixins": [
-    "hbhap.mixins.json"
-  ],
+  "icon": "${icon}",
+  "environment": "${environment}",
+  "mixins": ["${mixins}"],
   "depends": {
-    "fabricloader": ">=${fabric_loader}",
+    "java": ">=${java}",
     "minecraft": "${fabric_minecraft}",
-    "java": ">=25"
+    "fabricloader": ">=${fabric_loader}"
   },
   "custom": {
+    "modmenu": {
+      "links": { "modmenu.discord": "${discord}" }
+    },
     "catalogue": {
-      "banner": "assets/${id}/banner.png",
-      "background": "assets/${id}/background.png"
+      "banner": "${banner}",
+      "background": "${background}"
     }
   }
 }

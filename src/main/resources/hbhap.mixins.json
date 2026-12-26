@@ -1,10 +1,9 @@
 {
   "required": true,
   "package": "com.khazoda.hbhap.mixin",
-  "compatibilityLevel": "JAVA_25",
+  "compatibilityLevel": "${java}",
   "client": [
-    "HudMixin",
-    "LivingEntityMixin"
+    "HudMixin", "LivingEntityMixin"
   ],
   "injectors": {
     "defaultRequire": 1
