@@ -1,5 +1,4 @@
-mod.version = "1.0.1"
-mod.group = "com.khazoda"
+mod.version = "1.0.2"
 mod.authors = "khazoda"
 mod.license = "GPLv3"
 mod.modrinth_id = "vg7kg3aM"

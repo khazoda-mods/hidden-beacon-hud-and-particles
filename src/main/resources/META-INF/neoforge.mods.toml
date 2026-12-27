@@ -8,12 +8,12 @@ modId = "${id}"
 version = "${version}"
 logoFile = "${banner}"
 logoBlur = false
+iconFile = "${icon}"
 displayName = "${name}"
 displayURL = "${homepage}"
 authors = "${authors}"
 description = '''${description}'''
 issueTrackerURL = "${issues}"
-${neoforge_branding}
 
 [[dependencies.${id}]]
 modId = "neoforge"
