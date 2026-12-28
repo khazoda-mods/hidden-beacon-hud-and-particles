@@ -8,7 +8,7 @@ on:
         required: true
         type: string
       dry_run:
-        description: Test action without uploading
+        description: Preview without uploading
         default: true
         type: boolean
       publish_curseforge:
