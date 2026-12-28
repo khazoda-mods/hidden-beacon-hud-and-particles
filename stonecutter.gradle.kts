@@ -110,6 +110,7 @@ subprojects {
       if (preview.get() == "false") require(!platform.accessToken.orNull.isNullOrBlank()) { "Missing token for $name." }
       // uploads must wait on all builds completing
       dependsOn(checkedBuild)
+      mustRunAfter(publishProjects.takeWhile { it != project.name }.map { ":$it:$name" })
     }
   }
 }
