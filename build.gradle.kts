@@ -1,55 +1,51 @@
 plugins {
-    id("net.fabricmc.fabric-loom") version "1.17-SNAPSHOT"
+  id("net.fabricmc.fabric-loom")
+  id("me.modmuss50.mod-publish-plugin")
 }
 
-version = "${property("mod.version")}+${sc.current.version}"
-base.archivesName = property("mod.slug") as String
+fun prop(name: String): String = sc.properties[name]
+
+version = "${prop("mod.version")}+${sc.properties.getOrNull("mod.mc_label") ?: sc.current.version}"
+base.archivesName = prop("mod.id")
+
+val requiredJava = prop("deps.java").toInt()
+java {
+  withSourcesJar()
+  toolchain.languageVersion = JavaLanguageVersion.of(requiredJava)
+}
+tasks.withType<JavaCompile>().configureEach {
+  options.release = requiredJava
+}
 
 dependencies {
-    minecraft("com.mojang:minecraft:${sc.current.version}")
-    implementation("net.fabricmc:fabric-loader:${property("deps.fabric_loader")}")
+  minecraft("com.mojang:minecraft:${sc.current.version}")
+  implementation("net.fabricmc:fabric-loader:${prop("deps.fabric_loader")}")
 }
 
 loom {
-    fabricModJsonPath = rootProject.file("src/main/resources/fabric.mod.json")
-    runs.named("client") {
-        displayName.set("Fabric Client ${sc.current.version}")
-        appendProjectPathToDisplayName.set(false)
-        generateRunConfig.set(true)
-        preferGradleTask.set(true)
-    }
+  fabricModJsonPath = rootProject.file("src/main/resources/fabric.mod.json")
+  runs.configureEach {
+    displayName.set("Fabric ${name.replaceFirstChar(Char::uppercase)} - ${sc.current.version}")
+    appendProjectPathToDisplayName.set(false)
+    generateRunConfig = true
+    preferGradleTask = true
+    runDirectory = rootProject.file("run/fabric/${sc.current.version}")
+  }
 }
 
-java {
-    toolchain.languageVersion = JavaLanguageVersion.of(25)
-}
-
-tasks {
-    compileJava {
-        dependsOn("stonecutterGenerate")
-    }
-
-    processResources {
-        dependsOn("stonecutterGenerate")
-        fun property(name: String): String = sc.properties[name]
-        val props = mapOf(
-            "id" to property("mod.id"),
-            "name" to property("mod.name"),
-            "version" to property("mod.version"),
-            "fabric_minecraft" to property("mod.mc_compat_fabric"),
-            "neoforge_minecraft" to property("mod.mc_compat_neoforge"),
-            "description" to property("mod.description"),
-            "authors" to property("mod.authors"),
-            "license" to property("mod.license"),
-            "homepage" to property("mod.homepage"),
-            "sources" to property("mod.sources"),
-            "issues" to property("mod.issues"),
-            "fabric_loader" to property("deps.fabric_loader"),
-            "neoforge_loader" to property("deps.neoforge_loader")
-        )
-        inputs.properties(props)
-        filesMatching("fabric.mod.json") { expand(props) }
-        filesMatching("META-INF/neoforge.mods.toml") { expand(props) }
-    }
-
+tasks.processResources {
+  val modFields = listOf(
+    "id", "name", "version", "description", "authors", "license", "homepage", "sources", "issues",
+    "discord", "icon", "banner", "background", "mixins", "environment"
+  )
+  val props = modFields.associateWith { prop("mod.$it") } + mapOf(
+    "neoforge_side" to prop("mod.environment").uppercase(),
+    "fabric_minecraft" to prop("mod.fabric_compat"),
+    "neoforge_minecraft" to prop("mod.neo_minecraft_compat"),
+    "neoforge" to prop("mod.neo_compat"),
+    "fabric_loader" to prop("deps.fabric_loader"),
+    "java" to requiredJava
+  )
+  inputs.properties(props)
+  filesMatching(listOf("fabric.mod.json", "META-INF/neoforge.mods.toml", "*.mixins.json")) { expand(props) }
 }
